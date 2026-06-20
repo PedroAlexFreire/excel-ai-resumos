@@ -1,0 +1,54 @@
+{
+  "input_sheet": "RefereePayment",
+  "output_sheet": "Resumo despesas árbitros",
+  "group_by": ["Árbitro"],
+  "filters": [],
+  "calculations": [
+    {
+      "output_column": "Desl",
+      "operation": "count_rows",
+      "condition": {"column": "Rubrica", "equals": "Kilómetros"}
+    },
+    {
+      "output_column": "€ desl",
+      "operation": "sum",
+      "source_column": "Valor",
+      "condition": {"column": "Rubrica", "equals": "Kilómetros"}
+    },
+    {
+      "output_column": "KMs",
+      "operation": "derived",
+      "formula": "`€ desl` / 0.35"
+    },
+    {
+      "output_column": "nºpremios",
+      "operation": "count_rows",
+      "condition": {"column": "Rubrica", "equals": "Prémio de jogo"}
+    },
+    {
+      "output_column": "€ premios",
+      "operation": "sum",
+      "source_column": "Valor",
+      "condition": {"column": "Rubrica", "equals": "Prémio de jogo"}
+    },
+    {
+      "output_column": "refeições",
+      "operation": "sum",
+      "source_column": "Valor",
+      "condition": {"column": "Rubrica", "equals": "Refeições"}
+    },
+    {
+      "output_column": "€",
+      "operation": "derived",
+      "formula": "`€ desl` + `€ premios` + `refeições`"
+    }
+  ],
+  "sort_by": [{"column": "€", "direction": "desc"}],
+  "formatting": {
+    "currency_columns": ["€ desl", "€ premios", "refeições", "€"],
+    "integer_columns": ["Desl", "KMs", "nºpremios"],
+    "autofit_columns": true,
+    "freeze_header": true,
+    "bold_header": true
+  }
+}
